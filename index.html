@@ -8,23 +8,105 @@
   </head>
   <body>
     <main class="app">
-      <section class="calculator" aria-labelledby="app-title">
-        <h1 id="app-title">BMI Calculator</h1>
-        <p class="intro">Enter your height and weight to calculate your BMI.</p>
-
-        <form id="bmi-form">
-          <label for="height">Height (cm)</label>
-          <input id="height" name="height" type="number" min="1" step="0.1" required />
-
-          <label for="weight">Weight (kg)</label>
-          <input id="weight" name="weight" type="number" min="1" step="0.1" required />
-
-          <button type="submit">Calculate</button>
-        </form>
-
-        <div class="result" id="result" aria-live="polite">
-          Your BMI will appear here.
+      <section class="hero" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Spec driven demo</p>
+          <h1 id="app-title">BMI Calculator</h1>
+          <p class="intro">
+            Calculate BMI from height in centimeters and weight in kilograms.
+          </p>
         </div>
+
+        <div class="formula" aria-label="BMI formula">
+          <span>BMI</span>
+          <strong>weight / height^2</strong>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="BMI calculator workspace">
+        <article class="panel calculator-panel">
+          <div class="panel-heading">
+            <h2>Calculator</h2>
+            <span class="pill">Metric</span>
+          </div>
+
+          <form id="bmi-form" novalidate>
+            <div class="field">
+              <label for="height">Height</label>
+              <div class="input-row">
+                <input
+                  id="height"
+                  name="height"
+                  type="number"
+                  min="1"
+                  step="0.1"
+                  inputmode="decimal"
+                  placeholder="170"
+                />
+                <span>cm</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="weight">Weight</label>
+              <div class="input-row">
+                <input
+                  id="weight"
+                  name="weight"
+                  type="number"
+                  min="1"
+                  step="0.1"
+                  inputmode="decimal"
+                  placeholder="65"
+                />
+                <span>kg</span>
+              </div>
+            </div>
+
+            <button type="submit">Calculate BMI</button>
+          </form>
+
+          <div class="result" id="result" aria-live="polite">
+            <span class="result-label">Result</span>
+            <strong id="bmi-value">--</strong>
+            <p id="bmi-message">Enter height and weight to see your BMI.</p>
+          </div>
+        </article>
+
+        <aside class="panel reference-panel" aria-label="BMI reference">
+          <div class="panel-heading">
+            <h2>Categories</h2>
+          </div>
+
+          <div class="category-list" id="category-list">
+            <div class="category-item" data-category="Underweight">
+              <span>Underweight</span>
+              <strong>&lt; 18.5</strong>
+            </div>
+            <div class="category-item" data-category="Normal weight">
+              <span>Normal weight</span>
+              <strong>18.5 - 24.9</strong>
+            </div>
+            <div class="category-item" data-category="Overweight">
+              <span>Overweight</span>
+              <strong>25 - 29.9</strong>
+            </div>
+            <div class="category-item" data-category="Obese">
+              <span>Obese</span>
+              <strong>30+</strong>
+            </div>
+          </div>
+
+          <div class="examples">
+            <h3>Spec Examples</h3>
+            <div class="example-grid">
+              <button type="button" data-height="170" data-weight="65">170 / 65</button>
+              <button type="button" data-height="180" data-weight="55">180 / 55</button>
+              <button type="button" data-height="165" data-weight="75">165 / 75</button>
+              <button type="button" data-height="160" data-weight="82">160 / 82</button>
+            </div>
+          </div>
+        </aside>
       </section>
     </main>
 
