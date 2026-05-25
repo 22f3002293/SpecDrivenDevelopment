@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="calculator" aria-labelledby="app-title">
+        <h1 id="app-title">BMI Calculator</h1>
+        <p class="intro">Enter your height and weight to calculate your BMI.</p>
+
+        <form id="bmi-form">
+          <label for="height">Height (cm)</label>
+          <input id="height" name="height" type="number" min="1" step="0.1" required />
+
+          <label for="weight">Weight (kg)</label>
+          <input id="weight" name="weight" type="number" min="1" step="0.1" required />
+
+          <button type="submit">Calculate</button>
+        </form>
+
+        <div class="result" id="result" aria-live="polite">
+          Your BMI will appear here.
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
